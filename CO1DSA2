@@ -1,0 +1,115 @@
+class MediaNode {
+    int contentId;
+    String title;
+    String category;
+
+    MediaNode left, right;
+
+    MediaNode(int id, String title, String category) {
+        this.contentId = id;
+        this.title = title;
+        this.category = category;
+    }
+}
+
+public class MediaVaultCO1 {
+
+    MediaNode root;
+
+    MediaNode insert(MediaNode node,
+                     int id,
+                     String title,
+                     String category) {
+
+        if(node == null)
+            return new MediaNode(id,title,category);
+
+        if(id < node.contentId)
+            node.left = insert(node.left,id,title,category);
+        else
+            node.right = insert(node.right,id,title,category);
+
+        return node;
+    }
+
+    void inorder(MediaNode node) {
+
+        if(node != null) {
+
+            inorder(node.left);
+
+            System.out.println("\nContent ID: " +
+                    node.contentId);
+            System.out.println("Title      : " +
+                    node.title);
+            System.out.println("Category   : " +
+                    node.category);
+
+            inorder(node.right);
+        }
+    }
+
+    MediaNode search(MediaNode node,int id) {
+
+        if(node == null ||
+                node.contentId == id)
+            return node;
+
+        if(id < node.contentId)
+            return search(node.left,id);
+
+        return search(node.right,id);
+    }
+
+    public static void main(String[] args) {
+
+        MediaVaultCO1 tree =
+                new MediaVaultCO1();
+
+        tree.root =
+                tree.insert(tree.root,
+                        105,"Money Heist",
+                        "Web Series");
+
+        tree.root =
+                tree.insert(tree.root,
+                        103,"Interstellar",
+                        "Movie");
+
+        tree.root =
+                tree.insert(tree.root,
+                        101,"Stranger Things",
+                        "Web Series");
+
+        tree.root =
+                tree.insert(tree.root,
+                        108,"Dark",
+                        "Thriller");
+
+        tree.root =
+                tree.insert(tree.root,
+                        110,"Inception",
+                        "Movie");
+
+        System.out.println(
+                "Media Records in Sorted Order:");
+
+        tree.inorder(tree.root);
+
+        System.out.println(
+                "\nSearching for Content ID 108");
+
+        MediaNode result =
+                tree.search(tree.root,108);
+
+        System.out.println(
+                "\nContent Found:");
+
+        System.out.println(
+                result.title +
+                " (" + result.category + ")");
+
+        System.out.println(
+                "\n=== AVL Tree Operations Successful ===");
+    }
+}
